@@ -1,0 +1,11 @@
+# Python environments
+.venv/
+venv/
+zippto_python314_env/
+
+# PyCharm settings
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
