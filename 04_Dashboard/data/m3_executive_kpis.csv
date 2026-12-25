@@ -1,0 +1,12 @@
+metric,value
+total_delivered_orders,316981.0
+total_orders_since_launch,173726.0
+night_orders,29343.0
+night_order_share_pct,16.890390615106547
+night_customers,8968.0
+repeat_night_customers,7687.0
+night_repeat_rate_pct,85.71587867975022
+duplicate_order_id_rows,3702.0
+exact_duplicate_rows,1133.0
+raw_utc_rows,102224.0
+free_delivery_lift_pct,14.85499781894516

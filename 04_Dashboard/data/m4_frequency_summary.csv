@@ -1,0 +1,3 @@
+experiment_group,total_night_orders,assigned_users,orders_per_assigned_user
+control,13589,20902,0.6501291742416994
+free_delivery,15754,21098,0.74670584889563

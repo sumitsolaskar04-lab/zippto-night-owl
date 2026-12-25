@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 
 # Load cleaned analysis dataset
 orders = pd.read_csv("../02_Cleaned_Data/orders_analysis.csv")
@@ -316,3 +317,80 @@ print("\nQ12 – FREE DELIVERY EXPERIMENT")
 print(experiment_summary.to_string())
 
 print("\nFree delivery lift:", round(lift, 2), "%")
+
+# Create dashboard data folder
+dashboard_folder = "../04_Dashboard/data"
+os.makedirs(dashboard_folder, exist_ok=True)
+
+# Q2 – City-wise net GMV
+city_net_gmv.reset_index().to_csv(
+    f"{dashboard_folder}/m3_city_net_gmv.csv",
+    index=False
+)
+
+# Q4 – Day vs Night AOV
+aov_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m3_aov_summary.csv",
+    index=False
+)
+
+# Q5 – On-time delivery
+on_time_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m3_on_time_summary.csv",
+    index=False
+)
+
+# Q7 – Night contribution margin by city
+night_city_cm.to_csv(
+    f"{dashboard_folder}/m3_night_city_cm.csv",
+    index=False
+)
+
+# Q9 – Refund details
+refund_summary.to_csv(
+    f"{dashboard_folder}/m3_refund_summary.csv",
+    index=False
+)
+
+# Q12 – Experiment group summary
+experiment_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m3_experiment_summary.csv",
+    index=False
+)
+
+# Executive KPIs – Scalar results
+executive_kpis = pd.DataFrame({
+    "metric": [
+        "total_delivered_orders",
+        "total_orders_since_launch",
+        "night_orders",
+        "night_order_share_pct",
+        "night_customers",
+        "repeat_night_customers",
+        "night_repeat_rate_pct",
+        "duplicate_order_id_rows",
+        "exact_duplicate_rows",
+        "raw_utc_rows",
+        "free_delivery_lift_pct"
+    ],
+    "value": [
+        len(orders),
+        total_order_count,
+        night_order_count,
+        night_order_share,
+        total_night_customers,
+        repeat_night_customers,
+        night_repeat_rate,
+        duplicate_order_rows,
+        exact_duplicate_rows,
+        len(utc_rows),
+        lift
+    ]
+})
+
+executive_kpis.to_csv(
+    f"{dashboard_folder}/m3_executive_kpis.csv",
+    index=False
+)
+
+print("\nM3 DASHBOARD DATA EXPORT COMPLETED")

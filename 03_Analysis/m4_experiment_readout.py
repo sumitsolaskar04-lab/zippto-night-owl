@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import json
+import os
 
 # ============================================================
 # M4: FREE DELIVERY EXPERIMENT READOUT
@@ -1174,4 +1175,89 @@ print("Do not roll out the current free-delivery offer universally.")
 print("Redesign the offer to protect contribution margin.")
 print("Test targeted incentives and monitor long-term customer behaviour.")
 print("=" * 60)
+
+# M4 dashboard exports
+dashboard_folder = "../04_Dashboard/data"
+os.makedirs(dashboard_folder, exist_ok=True)
+
+# 1. Night conversion
+conversion_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_conversion_summary.csv",
+    index=False
+)
+
+# 2. Night order frequency
+frequency_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_frequency_summary.csv",
+    index=False
+)
+
+# 3. Night AOV
+aov_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_aov_summary.csv",
+    index=False
+)
+
+# 4. Fully allocated contribution margin
+cm_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_contribution_margin.csv",
+    index=False
+)
+
+# 5. Weekly novelty effect
+weekly_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_weekly_novelty.csv",
+    index=False
+)
+
+# 6. Historical randomisation balance
+balance_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_randomisation_balance.csv",
+    index=False
+)
+
+# 7. Variable profitability
+economic_summary.reset_index().to_csv(
+    f"{dashboard_folder}/m4_economic_summary.csv",
+    index=False
+)
+
+# 8. Customer-level profitability
+customer_cm.to_csv(
+    f"{dashboard_folder}/m4_customer_profitability.csv",
+    index=False
+)
+
+# 9. Key experiment metrics
+m4_kpis = pd.DataFrame({
+    "metric": [
+        "conversion_lift_percentage_points",
+        "conversion_p_value",
+        "frequency_lift_pct",
+        "frequency_p_value",
+        "early_lift_pct",
+        "late_lift_pct",
+        "novelty_lift_change_pp",
+        "variable_cm_difference_per_user",
+        "profitability_p_value"
+    ],
+    "value": [
+        conversion_lift_pp,
+        p_value,
+        frequency_lift_pct,
+        test_result.pvalue,
+        early_lift,
+        late_lift,
+        late_lift - early_lift,
+        difference,
+        cm_test.pvalue
+    ]
+})
+
+m4_kpis.to_csv(
+    f"{dashboard_folder}/m4_experiment_kpis.csv",
+    index=False
+)
+
+print("\nM4 DASHBOARD DATA EXPORT COMPLETED")
 

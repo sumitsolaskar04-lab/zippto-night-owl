@@ -1,0 +1,10 @@
+metric,value
+conversion_lift_percentage_points,0.3530997532200253
+conversion_p_value,0.3772794577213896
+frequency_lift_pct,14.854997818945147
+frequency_p_value,1.6609750493178342e-10
+early_lift_pct,31.895009905407168
+late_lift_pct,3.6650202281824695
+novelty_lift_change_pp,-28.229989677224697
+variable_cm_difference_per_user,-12.477386681906797
+profitability_p_value,5.502783936402812e-48
